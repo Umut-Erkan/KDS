@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Risk Analizi Sonucu</title>
+  <link href="{{url_for('static' , filename = 'result_style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="wrap">
+    <div class="result-card">
+      <div class="header">
+        <h1>📊 Risk Analizi Sonucu</h1>
+
+        {% if data.prediction == 1 %}
+          <div class="risk-badge risk-high">⚠️ YÜKSEK RİSK</div>
+          <p class="subtext">Kardiyovasküler hastalık riski tespit edildi.</p>
+        {% else %}
+          <div class="risk-badge risk-low">✓ DÜŞÜK RİSK</div>
+          <p class="subtext">Kardiyovasküler hastalık riski düşük.</p>
+        {% endif %}
+      </div>
+      {% if data.smoke == "Evet" %}
+        <div class="advice warning">
+          🚬 Sigara içiyorsunuz. Kardiyovasküler risk yüksek çıkmasa bile sigarayı bırakmanız sağlığınız için önemlidir.
+        </div>
+      {% endif %}
+      {% if data.alco == "Evet" %}
+        <div class="advice warning">
+          🍷 Alkol kullanıyorsunuz. Kardiyovasküler risk yüksek çıkmasa bile alkolü bırakmanız sağlığınız için önemlidir.
+        </div>
+      {% endif %}
+      {% if data.active == "Hayır" %}
+        <div class="advice warning">
+         🏃‍♂️ Fiziksel aktivite yapmanız önerilir.
+        </div>
+      {% endif %}
+      <div class="buttons">
+        <a href="/" class="btn btn-primary">🔄 Yeni Analiz</a>
+        <button onclick="window.print()" class="btn btn-secondary">🖨️ Yazdır</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

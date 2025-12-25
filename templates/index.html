@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <link href="{{ url_for('static', filename = 'index_style.css') }}" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kardiyovasküler Risk – Veri Girişi</title>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>💓 Kardiyovasküler Risk Değerlendirmesi</h1>
+    <p class="hint">Lütfen aşağıdaki bilgileri eksiksiz doldurun. Tüm alanlar zorunludur.</p>
+
+    <div class="card">
+      <form id="cvd-form" action="/predict" method="POST" novalidate>
+
+        <!-- Yaş -->
+        <div class="field">
+          <label for="age">Yaş* (yıl)</label>
+          <input id="age" name="age" type="number" inputmode="numeric" min="18" max="120" required placeholder="örn. 42">
+        </div>
+
+        <!-- Boy / Kilo -->
+        <div class="field">
+          <label>Boy & Kilo*</label>
+          <div class="row">
+            <input id="height" name="height" type="number" min="100" max="230" required placeholder="Boy (cm)">
+            <input id="weight" name="weight" type="number" step="0.1" min="25" max="300" required placeholder="Kilo (kg)">
+          </div>
+        </div>
+
+        <!-- Cinsiyet >-->
+        <div class="field">
+          <label for="gender">Cinsiyet*</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="0">Kadın</option>
+            <option value="1">Erkek</option>
+          </select>
+        </div>
+
+        <!-- Tansiyon >-->
+        <div class="field">
+          <label>Sistolik / Diyastolik Tansiyon*</label>
+          <div class="row">
+            <input id="ap_hi" name="ap_hi" type="number" min="70" max="260" required placeholder="Sistolik (üst)">
+            <input id="ap_lo" name="ap_lo" type="number" min="40" max="200" required placeholder="Diyastolik (alt)">
+          </div>
+        </div>
+
+        <!-- Kolesterol >-->
+        <div class="field">
+          <label for="cholesterol">Kolesterol Seviyesi*</label>
+          <select id="cholesterol" name="cholesterol" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+
+        <!-- Glikoz >-->
+        <div class="field">
+          <label for="gluc">Glikoz Seviyesi*</label>
+          <select id="gluc" name="gluc" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+
+        <!-- Sigara >-->
+        <div class="field">
+          <label for="Sigara">Sigara Kullanımı*</label>
+          <select id="Sigara" name="Sigara" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <!-- Spor >-->
+        <div class="field">
+          <label for="Spor">Fiziksel Aktivite*</label>
+          <select id="Spor" name="Spor" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="0">0 / Az</option>
+            <option value="1">1 / Düzenli</option>
+          </select>
+        </div>
+
+        <!-- Alkol >-->
+        <div class="field">
+          <label for="alkol">Alkol Tüketimi*</label>
+          <select id="alkol" name="alkol" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <!-- Genetik >-->
+        <div class="field">
+          <label for="genetik">Genetik Yatkınlık*</label>
+          <select id="genetik" name="genetik" required>
+            <option value="" disabled selected>Seçin</option>
+            <option value="0.2">0</option>
+            <option value="0.6">1</option>
+            <option value="0.8">2</option>
+          </select>
+        </div>
+        <button type="submit">🔍 Risk Analizi Yap</button>
+      </form>
+    </div>
+  </div>
+  
+  <script>
+    // Form validasyonu
+    document.getElementById('cvd-form').addEventListener('submit', function(e) {
+      let isValid = true;
+      const inputs = this.querySelectorAll('input[required], select[required]');
+      
+      inputs.forEach(input => {
+        if (!input.value || input.value === '') {
+          input.classList.add('error');
+          isValid = false;
+        } else {
+          input.classList.remove('error');
+        }
+      });
+
+      if (!isValid) {
+        e.preventDefault();
+        alert('Lütfen tüm zorunlu alanları doldurun!');
+      }
+    });
+
+    // Input değiştiğinde error class'ını kaldır
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('change', function() {
+        this.classList.remove('error');
+      });
+    });
+  </script>
+</body>
+</html>
